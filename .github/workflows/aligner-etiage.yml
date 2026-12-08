@@ -1,0 +1,36 @@
+# The macOS binary is published by CleverCloud/etiage. This repo only
+# copies the URL and the sha256 into Formula/etiage.rb.
+name: aligner-etiage
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Une fois par jour. Un dispatch manuel suit une release sans attendre.
+    - cron: "17 6 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: aligner-etiage
+  cancel-in-progress: false
+
+jobs:
+  formule:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Aligner Formula/etiage.rb
+        run: python3 scripts/aligner-etiage.py
+      - name: Publier la formule si elle a changé
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Formula/etiage.rb
+          if git diff --cached --quiet; then
+            echo "formula already current"
+            exit 0
+          fi
+          version=$(sed -n 's/.*releases\/download\/v\([0-9.]*\)\/.*/\1/p' Formula/etiage.rb)
+          git commit -m "etiage ${version}"
+          git push
