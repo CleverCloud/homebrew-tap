@@ -1,9 +1,9 @@
 class CleverTools < Formula
   desc "Command Line Interface for Clever Cloud."
   homepage "https://github.com/CleverCloud/clever-tools"
-  url "https://clever-tools.clever-cloud.com/releases/5.6.0/clever-tools-5.6.0_macos.tar.gz"
-  version "5.6.0"
-  sha256 "064b7fecaf57356528d1bbaeba28cd12a1469d338880e14415b00d12843eb711"
+  url "https://clever-tools.clever-cloud.com/releases/5.7.0/clever-tools-5.7.0_macos.tar.gz"
+  version "5.7.0"
+  sha256 "20462939e67755f1e4bb37807a45a0992894096f8242cd69f47263e9173f35e5"
 
   depends_on "bash-completion" => :recommended
   depends_on "zsh-completions" => :recommended
